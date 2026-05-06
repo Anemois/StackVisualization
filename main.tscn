@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://bhcus3ldbxx7p"]
+
+[ext_resource type="Script" uid="uid://bjdlla4as5ofd" path="res://scripts/main.gd" id="1_4c57u"]
+[ext_resource type="Texture2D" uid="uid://qmm4vp2axcob" path="res://images/insert.png" id="1_h2yge"]
+[ext_resource type="Texture2D" uid="uid://bp4hjh0vliicd" path="res://images/peep.png" id="2_1bvp3"]
+[ext_resource type="Script" uid="uid://81ceq4rxo0ab" path="res://scripts/stack.gd" id="2_dg77c"]
+[ext_resource type="Script" uid="uid://c0wfvh022oh7y" path="res://scripts/line_edit.gd" id="2_lquwl"]
+[ext_resource type="Script" uid="uid://6v8oullotlqp" path="res://scripts/insert_button.gd" id="3_efxa6"]
+[ext_resource type="Texture2D" uid="uid://dpqv3ua8exrd0" path="res://images/pop.png" id="3_lquwl"]
+[ext_resource type="Script" uid="uid://387pvv06u11" path="res://scripts/peep_button.gd" id="4_272bh"]
+[ext_resource type="Texture2D" uid="uid://bp6xhultl5dth" path="res://icon.svg" id="5_5vw27"]
+[ext_resource type="Script" uid="uid://dmo2g8jnqllpr" path="res://scripts/talker.gd" id="6_7mycd"]
+[ext_resource type="Script" uid="uid://c0p7bs78vdxl7" path="res://scripts/camera_2d.gd" id="8_5vw27"]
+[ext_resource type="Script" uid="uid://cxydruqj61pib" path="res://scripts/pop_button.gd" id="8_efxa6"]
+
+[node name="Main" type="Node2D" unique_id=14035978]
+script = ExtResource("1_4c57u")
+
+[node name="Stack" type="Node2D" parent="." unique_id=1948374546]
+position = Vector2(221, 565)
+script = ExtResource("2_dg77c")
+
+[node name="Array" type="Node2D" parent="." unique_id=554977431]
+
+[node name="UI" type="Control" parent="." unique_id=1453912312]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 105.0
+
+[node name="Insert Button" type="Button" parent="UI" unique_id=1609542389]
+layout_mode = 0
+offset_left = 709.0
+offset_top = 18.0
+offset_right = 865.0
+offset_bottom = 66.0
+icon = ExtResource("1_h2yge")
+script = ExtResource("3_efxa6")
+
+[node name="LineEdit" type="LineEdit" parent="UI/Insert Button" unique_id=2125740961]
+layout_mode = 0
+offset_left = 127.0
+offset_top = 9.0
+offset_right = 195.5
+offset_bottom = 40.0
+script = ExtResource("2_lquwl")
+
+[node name="Peep Button" type="Button" parent="UI" unique_id=450267702]
+layout_mode = 0
+offset_left = 920.0
+offset_top = 16.0
+offset_right = 1008.0
+offset_bottom = 64.0
+icon = ExtResource("2_1bvp3")
+script = ExtResource("4_272bh")
+
+[node name="Pop Button" type="Button" parent="UI" unique_id=1646756203]
+layout_mode = 0
+offset_left = 1060.0
+offset_top = 14.0
+offset_right = 1148.0
+offset_bottom = 62.0
+icon = ExtResource("3_lquwl")
+script = ExtResource("8_efxa6")
+
+[node name="ColorRect" type="ColorRect" parent="UI" unique_id=1177465504]
+z_index = -2
+z_as_relative = false
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+color = Color(0.39606363, 0.46108884, 0.6629442, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="UI" unique_id=1916045530]
+z_index = -1
+layout_mode = 0
+offset_left = 169.0
+offset_top = -1132.0
+offset_right = 273.0
+offset_bottom = 575.0
+
+[node name="Talker" type="Sprite2D" parent="." unique_id=418844724]
+position = Vector2(741, 525)
+texture = ExtResource("5_5vw27")
+script = ExtResource("6_7mycd")
+
+[node name="LineEdit" type="LineEdit" parent="Talker" unique_id=168279782]
+offset_left = 58.0
+offset_top = -89.0
+offset_right = 400.0
+offset_bottom = -58.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1937272420]
+position = Vector2(576, 324)
+script = ExtResource("8_5vw27")
+
+[connection signal="pressed" from="UI/Insert Button" to="UI/Insert Button" method="_on_pressed"]
+[connection signal="pressed" from="UI/Peep Button" to="UI/Peep Button" method="_on_pressed"]
+[connection signal="pressed" from="UI/Pop Button" to="UI/Pop Button" method="_on_pressed"]

@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bvjquts7ajf0h"]
+
+[ext_resource type="Script" uid="uid://dun2fklsmiuie" path="res://scripts/node_2d.gd" id="1_wtcfe"]
+
+[sub_resource type="Gradient" id="Gradient_0e48y"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.71282053)
+colors = PackedColorArray(0, 0.8784314, 0, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_epypp"]
+gradient = SubResource("Gradient_0e48y")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="Node2D" type="Node2D" unique_id=159092395]
+script = ExtResource("1_wtcfe")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=920381117]
+texture = SubResource("GradientTexture2D_epypp")
+
+[node name="Label" type="Label" parent="." unique_id=1248946267]
+offset_left = -114.0
+offset_top = -12.0
+offset_right = 114.0
+offset_bottom = 11.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+horizontal_alignment = 1
+vertical_alignment = 1

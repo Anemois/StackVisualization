@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://bhcus3ldbxx7p"]
+
+[ext_resource type="Script" uid="uid://c5ei3otgv41eq" path="res://main.gd" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://do1x01m4frirt" path="res://tree.gd" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://b6t2551267wux" path="res://1.tscn" id="3_272bh"]
+[ext_resource type="PackedScene" uid="uid://d13b5j6x78wis" path="res://2.tscn" id="4_5vw27"]
+[ext_resource type="Texture2D" uid="uid://bp6xhultl5dth" path="res://icon.svg" id="5_5vw27"]
+[ext_resource type="Script" uid="uid://dji7q08o8csft" path="res://insert_button.gd" id="5_kek77"]
+[ext_resource type="Script" uid="uid://b7rfig078cqei" path="res://pop_button.gd" id="6_kek77"]
+
+[node name="Main" type="Node2D" unique_id=14035978]
+script = ExtResource("1_0xm2m")
+
+[node name="Tree" type="Node2D" parent="." unique_id=1948374546]
+script = ExtResource("2_h2yge")
+
+[node name="1" parent="Tree" unique_id=1995287066 instance=ExtResource("3_272bh")]
+position = Vector2(24, 12)
+
+[node name="2" parent="Tree" unique_id=1169008781 instance=ExtResource("4_5vw27")]
+
+[node name="Array" type="Node2D" parent="." unique_id=554977431]
+
+[node name="UI" type="Control" parent="." unique_id=1453912312]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Heapify Button" type="Button" parent="UI" unique_id=1361790538]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="Insert Button" type="Button" parent="UI" unique_id=1609542389]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+script = ExtResource("5_kek77")
+
+[node name="Peep Button" type="Button" parent="UI" unique_id=450267702]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="Pop Button" type="Button" parent="UI" unique_id=1646756203]
+layout_mode = 0
+offset_left = 53.0
+offset_right = 189.0
+offset_bottom = 136.0
+icon = ExtResource("5_5vw27")
+script = ExtResource("6_kek77")
+
+[connection signal="pressed" from="UI/Insert Button" to="UI/Insert Button" method="_on_pressed"]
+[connection signal="pressed" from="UI/Pop Button" to="UI/Pop Button" method="_on_pressed"]
